@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- EDIT: studio name + short description (shows in Google and link previews) -->
+<title>Friend of the Devil Tattoo · Tattoo</title>
+<meta name="description" content="Friend of the Devil Tattoo is a tattoo studio specialising in blackworkin Southend with three resident artists. Custom work and flash. Enquire for bookings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  /* Palette: tattoo stencil transfer — purple carbon line on pale paper */
+  :root{
+    --paper:#5d1717;
+    --paper-2:#f0d8b4;
+    --stencil:#b06868;
+    --stencil-soft:#aa7e7e;
+    --ink:#f4bc4d;
+    --muted:#efc083;
+    --display:'Pirata One', serif;
+    --body:'IM Fell English', Georgia, serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:var(--stencil);text-underline-offset:3px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--stencil);outline-offset:3px}
+  .wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+  h2{font:2.8rem/1 var(--display);margin:0 0 1.5rem}
+  h3{font:2.2rem/1 var(--display);margin:0 0 .5rem}
+
+  /* Banner image behind the studio name.
+     Change .55 (twice) to make the dark layer lighter or darker: 0 = none, 1 = solid. */
+  .hero{padding:7rem 0 4rem;color:var(--paper);
+    background:linear-gradient(rgba(23,20,28,.55),rgba(23,20,28,.55)),
+               url("banner.jpg") center/cover no-repeat,
+               var(--ink)}
+  .hero h1{margin:0;font:clamp(4.5rem,15vw,11rem)/.85 var(--display);letter-spacing:-.01em;
+    color:transparent;-webkit-text-stroke:2px var(--stencil-soft);animation:ink 1.6s .4s ease forwards}
+  @keyframes ink{to{color:var(--paper);-webkit-text-stroke-color:var(--paper-2)}}
+  .hero p{max-width:38ch;font-size:1.3rem;line-height:1.45;margin:1.5rem 0 0;color:#f0d8b4}
+
+  /* Tabs */
+  .tabs{display:flex;gap:.25rem;border-bottom:1.5px dashed var(--stencil-soft);overflow-x:auto;
+    position:sticky;top:0;background:var(--paper);z-index:5}
+  .tabs button{all:unset;cursor:pointer;padding:1rem 1.25rem .85rem;font-weight:700;font-size:1.05rem;color:var(--muted);
+    border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap}
+  .tabs button:hover{color:var(--ink)}
+  .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--stencil)}
+  .tabs button:focus-visible{outline:2px solid var(--stencil);outline-offset:-4px}
+  [role="tabpanel"]{padding:3.5rem 0 4.5rem}
+  [role="tabpanel"][hidden]{display:none}
+
+  /* Status dots */
+  .status{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.95rem}
+  .status::before{content:"";width:.65rem;height:.65rem;border-radius:50%;background:#2E8B57}
+  .status.closed::before{background:#B0413E}
+
+  .btn{display:inline-block;padding:.75rem 1.4rem;background:var(--ink);color:var(--paper);
+    text-decoration:none;font-weight:700;border-radius:999px}
+  .btn:hover{background:var(--stencil)}
+
+  /* Artists */
+  .artist{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:2.5rem;padding:2.5rem 0;
+    border-top:1.5px dashed var(--stencil-soft)}
+  .artist:first-of-type{border-top:0;padding-top:0}
+  .portrait{aspect-ratio:3/4;border:1.5px dashed var(--stencil-soft);background:var(--paper-2);
+    display:grid;place-items:center;color:var(--stencil-soft);font-size:.95rem}
+  .portrait img{width:100%;height:100%;object-fit:cover}
+  .artist .meta{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;margin-bottom:1rem}
+  .artist .styles{color:var(--muted)}
+  .artist p{max-width:60ch;margin:0 0 1.25rem}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1rem}
+  .gallery button{all:unset;cursor:zoom-in;display:block;aspect-ratio:1;position:relative;
+    border:1.5px dashed var(--stencil-soft);background:var(--paper-2)}
+  .gallery button:focus-visible{outline:2px solid var(--stencil);outline-offset:3px}
+  .gallery img{width:100%;height:100%;object-fit:cover}
+  .gallery .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--stencil-soft);font-size:.8rem;text-align:center;padding:.25rem}
+  dialog{border:0;padding:0;background:transparent;max-width:92vw;max-height:92vh}
+  dialog::backdrop{background:rgba(23,20,28,.88)}
+  dialog img{max-height:86vh;width:auto}
+  dialog form{text-align:right}
+  dialog button{background:none;border:0;color:var(--paper);font:700 1rem var(--body);padding:.5rem;cursor:pointer}
+
+  /* Booking: a real sequence, so it's numbered */
+  .steps{list-style:none;margin:0 0 3rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2rem;counter-reset:s}
+  .steps li{counter-increment:s;border-top:1.5px dashed var(--stencil-soft);padding-top:1rem}
+  .steps li::before{content:counter(s);font:2.6rem/1 var(--display);color:var(--stencil);display:block;margin-bottom:.5rem}
+  .steps strong{display:block;margin-bottom:.25rem}
+  .steps p{margin:0;color:var(--muted)}
+  .contact-table{width:100%;border-collapse:collapse;margin-bottom:2.5rem}
+  .contact-table th,.contact-table td{text-align:left;padding:.9rem 1rem .9rem 0;border-bottom:1.5px dashed var(--stencil-soft);vertical-align:middle}
+  .contact-table th{font-weight:700}
+  .policies{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.5rem;margin:0;max-width:44rem}
+  .policies dt{font-weight:700}
+  .policies dd{margin:0;color:var(--muted)}
+
+  /* Instagram */
+  .handles{list-style:none;margin:0;padding:0}
+  .handles li{border-top:1.5px dashed var(--stencil-soft)}
+  .handles li:last-child{border-bottom:1.5px dashed var(--stencil-soft)}
+  .handles a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.4rem 0;text-decoration:none;color:var(--ink)}
+  .handles a:hover .h{color:var(--stencil)}
+  .handles .h{font:clamp(1.8rem,5vw,2.8rem)/1 var(--display)}
+  .handles .who{color:var(--muted)}
+  .ig-note{color:var(--muted);margin-top:1.5rem;max-width:60ch}
+
+  /* Merch */
+  .merch{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2rem 1.25rem;margin-bottom:2.5rem}
+  .merch .pic{aspect-ratio:1;border:1.5px dashed var(--stencil-soft);background:var(--paper-2);
+    display:grid;place-items:center;color:var(--stencil-soft);font-size:.9rem;margin-bottom:.75rem}
+  .merch .pic img{width:100%;height:100%;object-fit:cover}
+  .merch .name{font-weight:700}
+  .merch .price{color:var(--muted)}
+  .merch .sold{color:#B0413E;font-weight:700}
+
+  /* Studio info */
+  .studio{border-top:1.5px dashed var(--stencil-soft);padding:3.5rem 0;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  .studio address{font-style:normal}
+  .hours{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.25rem 1.5rem}
+  .hours dd{margin:0;color:var(--muted)}
+
+  footer{padding:2rem 0 3rem;border-top:1.5px dashed var(--stencil-soft);color:var(--muted);font-size:.95rem}
+
+  @media (max-width:720px){
+    .artist,.studio{grid-template-columns:1fr}
+    .portrait{max-width:320px}
+    .tabs button{padding:.9rem .85rem .8rem;font-size:1rem}
+    .contact-table th,.contact-table td{display:block;padding:.35rem 0;border:0}
+    .contact-table tr{display:block;padding:.75rem 0;border-bottom:1.5px dashed var(--stencil-soft)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero h1{animation:none;color:var(--ink);-webkit-text-stroke:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Friend of the Devil Tattoo</h1>
+    <p>Medieval and blackwork tattoos.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Studio sections">
+    <button role="tab" id="tab-artists"   aria-controls="artists"   aria-selected="true">Artists</button>
+    <button role="tab" id="tab-booking"   aria-controls="booking"   aria-selected="false" tabindex="-1">Booking</button>
+    <button role="tab" id="tab-instagram" aria-controls="instagram" aria-selected="false" tabindex="-1">Instagram</button>
+    <button role="tab" id="tab-merch"     aria-controls="merch"     aria-selected="false" tabindex="-1">Merch</button>
+  </div>
+
+  <!-- ============ ARTISTS ============ -->
+  <section role="tabpanel" id="artists" aria-labelledby="tab-artists">
+    <!--
+      EDIT: one <article> per artist. Photos go in an "images" folder:
+      images/artist1.jpg (portrait), images/artist1-1.jpg, -2.jpg, -3.jpg (work), same for artist2, artist3.
+      For closed books use class="status closed".
+    -->
+    <article class="artist">
+      <div class="portrait"><img src="images/artist1.jpg" alt="Portrait of Mia Spark" onerror="this.replaceWith('artist1.jpg')"></div>
+      <div>
+        <h3>Mia Spark</h3>
+        <div class="meta">
+          <span class="styles">Blackwork</span>
+          <span class="status">Books open</span>
+        </div>
+        <p>A few words about Mia and her work...</p>
+        <div class="gallery">
+          <button type="button" aria-label="Enlarge photo"><img src="Mia/IMG_3106.jpg" alt="Tattoo by Mia Spark" loading="lazy"><span class="empty">artist1-1.jpg</span></button>
+          <button type="button" aria-label="Enlarge photo"><img src="Mia/IMG_3107.jpg" alt="Tattoo by Mia Spark" loading="lazy"><span class="empty">artist1-2.jpg</span></button>
+          <button type="button" aria-label="Enlarge photo"><img src="Mia/IMG_3108.jpg" alt="Tattoo by Mia Spark" loading="lazy"><span class="empty">artist1-3.jpg</span></button>
+        </div>
+        <a href="https://instagram.com/self_care_tattoo">@self_care_tattoo</a>
+      </div>
+    </article>
+
+    <article class="artist">
+      <div class="portrait"><img src="images/artist2.jpg" alt="Portrait of Polly Green" onerror="this.replaceWith('artist2.jpg')"></div>
+      <div>
+        <h3>Polly Green</h3>
+        <div class="meta">
+          <span class="styles">Blackwork</span>
+          <span class="status closed">Books closed until March</span>
+        </div>
+        <p>Something about Polls</p>
+        <div class="gallery">
+          <button type="button" aria-label="Enlarge photo"><img src="Polly/IMG_3109.jpg" alt="Tattoo by Polly Green" loading="lazy"><span class="empty">artist2-1.jpg</span></button>
+          <button type="button" aria-label="Enlarge photo"><img src="Polly/IMG_3110.jpg" alt="Tattoo by Polly Green" loading="lazy"><span class="empty">artist2-2.jpg</span></button>
+          <button type="button" aria-label="Enlarge photo"><img src="Polly/IMG_3111.jpg" alt="Tattoo by Polly Green" loading="lazy"><span class="empty">artist2-3.jpg</span></button>
+        </div>
+        <a href="https://instagram.com/pocketats">@pocket.tats</a>
+      </div>
+    </article>
+
+    <article class="artist">
+      <div class="portrait"><img src="images/artist3.jpg" alt="Portrait of Artist Three" onerror="this.replaceWith('artist3.jpg')"></div>
+      <div>
+        <h3>Madeline</h3>
+        <div class="meta">
+          <span class="styles">Style</span>
+          <span class="status">Books open · January-March days</span>
+        </div>
+        <p>Some more words</p>
+        <div class="gallery">
+          <button type="button" aria-label="Enlarge photo"><img src="images/artist3-1.jpg" alt="Tattoo by Madeline" loading="lazy"><span class="empty">artist3-1.jpg</span></button>
+          <button type="button" aria-label="Enlarge photo"><img src="images/artist3-2.jpg" alt="Tattoo by Madeline" loading="lazy"><span class="empty">artist3-2.jpg</span></button>
+          <button type="button" aria-label="Enlarge photo"><img src="images/artist3-3.jpg" alt="Tattoo by Madeline" loading="lazy"><span class="empty">artist3-3.jpg</span></button>
+        </div>
+        <a href="https://instagram.com/madeline.tattoos">@madeline.tattoos</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ BOOKING ============ -->
+  <section role="tabpanel" id="booking" aria-labelledby="tab-booking" hidden>
+    <h2>How booking works</h2>
+    <ol class="steps">
+      <li><strong>Pick an artist</strong><p>Have a look at their work and check their books are open.</p></li>
+      <li><strong>Send an enquiry</strong><p>Your idea, placement, rough size and any reference pictures.</p></li>
+      <li><strong>Pay the deposit</strong><p>This secures your date. The design is sent a few days before.</p></li>
+      <li><strong>Get tattooed</strong><p>Eat beforehand, wear comfy clothes and bring photo ID.</p></li>
+    </ol>
+
+    <h2>Contact an artist</h2>
+    <!-- EDIT: each artist's booking email -->
+    <table class="contact-table">
+      <tbody>
+        <tr><th scope="row">Mia Spark</th><td><span class="status">Books open</span></td><td><a class="btn" href="mailto:mia@example.com?subject=Tattoo%20enquiry">Email Mia Spark</a></td></tr>
+        <tr><th scope="row">Polly Green</th><td><span class="status closed">Closed until March</span></td><td><a href="mailto:polly@example.com?subject=Waitlist">Join the waitlist</a></td></tr>
+        <tr><th scope="row">Madeline</th><td><span class="status">Books open</span></td><td><a class="btn" href="mailto:madeline@example.com?subject=Tattoo%20enquiry">Email Madeline</a></td></tr>
+      </tbody>
+    </table>
+
+
+    <h2>Good to know</h2>
+    <!-- EDIT: studio policies -->
+    <dl class="policies">
+      <dt>Minimum</dt><dd>£80</dd>
+      <dt>Deposit</dt><dd>£50, taken off the final price. Non-refundable, but can be moved once with 48 hours' notice.</dd>
+      <dt>Age</dt><dd>18+ with photo ID</dd>
+      <dt>Payment</dt><dd>Bank transfer</dd>
+    </dl>
+  </section>
+
+  <!-- ============ INSTAGRAM ============ -->
+  <section role="tabpanel" id="instagram" aria-labelledby="tab-instagram" hidden>
+    <h2>Follow along</h2>
+    <!-- EDIT: handles -->
+    <ul class="handles">
+      <li><a href="https://instagram.com/friendofthedeviltattoo"><span class="h">@friendofthedeviltattoo</span><span class="who">Friend of the Devil Tattoo</span></a></li>
+      <li><a href="https://instagram.com/self_care_tattoo"><span class="h">@self_care_tattoo</span><span class="who">Mia Spark</span></a></li>
+      <li><a href="https://instagram.com/pocket.tats"><span class="h">@pocket.tats</span><span class="who">Polly Green</span></a></li>
+      <li><a href="https://instagram.com/madeline.tattoos"><span class="h">@madeline.tattoos</span><span class="who">Madeline</span></a></li>
+    </ul>
+    <p class="ig-note">New flash and booking openings are posted on Instagram first.</p>
+  </section>
+
+  <!-- ============ MERCH ============ -->
+  <section role="tabpanel" id="merch" aria-labelledby="tab-merch" hidden>
+    <h2>Merch</h2>
+    <!-- EDIT: items. Photos: images/merch-1.jpg etc. Mark sold-out items with <span class="sold">Sold out</span> -->
+    <div class="merch">
+      <div><div class="pic"><img src="images/merch-1.jpg" alt="Studio logo T-shirt" onerror="this.replaceWith('merch-1.jpg')"></div>
+        <div class="name">Logo tee</div><div class="price">£25 · S–XXL</div></div>
+      <div><div class="pic"><img src="images/merch-2.jpg" alt="Flash print by Artist Three" onerror="this.replaceWith('merch-2.jpg')"></div>
+        <div class="name">A3 flash print</div><div class="price">£20</div></div>
+      <div><div class="pic"><img src="images/merch-3.jpg" alt="Sticker pack" onerror="this.replaceWith('merch-3.jpg')"></div>
+        <div class="name">Sticker pack</div><div class="price">£6</div></div>
+      <div><div class="pic"><img src="images/merch-4.jpg" alt="Tote bag" onerror="this.replaceWith('merch-4.jpg')"></div>
+        <div class="name">Tote bag</div><div class="sold">Sold out</div></div>
+    </div>
+    <!-- EDIT: how people buy -->
+    <p>Pick up in the studio, or <a href="mailto:hello@example.com?subject=Merch%20order">email us to order</a> and we'll post it in the UK.</p>
+  </section>
+</div>
+
+<dialog id="viewer">
+  <form method="dialog"><button>Close ✕</button></form>
+  <img src="" alt="">
+</dialog>
+
+<div class="wrap">
+  <section class="studio">
+    <div>
+      <h2>Find us</h2>
+      <!-- EDIT: address (or just the area if it's private) -->
+      <address>Friend of the Devil Tattoo<br>163 Fairfax Dr<br>Southend-on-Sea SS0 9BQ</address>
+      <p><a href="https://maps.google.com/?q=London">Open in Maps</a></p>
+    </div>
+    <div>
+      <h2>Hours</h2>
+      <!-- EDIT: opening hours -->
+      <dl class="hours">
+        <dt>Mon–Fri</dt><dd>11:00–18:00</dd>
+        <dt>Sat-Sun</dt><dd>Subject to availability</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer>© <span id="yr"></span> Friend of the Devil Tattoo. All designs and photos belong to the artists.</footer>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // ---- Tabs (also opens the right tab from a link like site.com/#booking) ----
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function openTab(tab, focus){
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => openTab(t));
+    t.addEventListener('keydown', e => {
+      const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (n) { e.preventDefault(); openTab(tabs[(i + n + tabs.length) % tabs.length], true); }
+    });
+  });
+  const start = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
+  if (start) openTab(start);
+
+  // ---- Gallery: hide file-name labels once photos load, drop missing ones ----
+  document.querySelectorAll('.gallery img').forEach(img => {
+    const done = () => img.nextElementSibling && img.nextElementSibling.remove();
+    if (img.complete && img.naturalWidth) done();
+    img.addEventListener('load', done);
+    img.addEventListener('error', () => img.remove());
+  });
+
+  // ---- Click a photo to see it larger ----
+  const viewer = document.getElementById('viewer');
+  const big = viewer.querySelector('img');
+  document.querySelectorAll('.gallery').forEach(g => g.addEventListener('click', e => {
+    const img = e.target.closest('button')?.querySelector('img');
+    if (!img) return;
+    big.src = img.src; big.alt = img.alt;
+    viewer.showModal();
+  }));
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+</script>
+</body>
+</html>
